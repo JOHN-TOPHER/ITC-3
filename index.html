@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>THINK, CREATE, INNOVATE</title>
+<style>
+:root{--bg:#000;--card:#141414;--muted:#999;--accent:#0f9dff}
+html,body{height:100%;margin:0;background:var(--bg);color:#fff;font-family:Arial, Helvetica, sans-serif}
+body{overflow-x:hidden;}
+.app{min-height:100%;display:flex;align-items:flex-start;justify-content:center;padding:32px;background:var(--bg)}
+.container{width:100%;max-width:980px}
+.header{position:sticky;top:0;z-index:999;text-align:center;font-weight:800;font-size:28px;margin-bottom:20px;background:var(--bg);padding:10px 0}
+.center-card{background:var(--card);padding:20px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.6);max-width:520px;margin:0 auto}
+.inputs{display:flex;flex-direction:column;gap:10px}
+.input,textarea,select,button{font-size:15px}
+.input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid #2a2a2a;background:#0f0f0f;color:#fff;box-sizing:border-box}
+.input:focus{outline:none; border:1px solid var(--accent)}
+textarea{min-height:80px;resize:vertical}
+.role-row{display:flex;gap:10px}
+.role-btn{flex:1;padding:12px;border-radius:10px;border:none;background:#fff;color:#000;font-weight:700;cursor:pointer;transition:0.3s}
+.role-btn:hover{background:var(--accent);color:#fff}
+.role-btn.active{background:#000;color:#fff}
+.small{font-size:13px;color:var(--muted)}
+.feed{background:transparent;margin-top:18px}
+.card{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.6)}
+.post{margin-bottom:18px;position:relative}
+.post img{max-width:600px;max-height:600px;border-radius:10px;display:block;margin:8px auto}
+.post-actions{display:flex;gap:8px;margin-top:8px}
+.post-actions button{flex:1;padding:8px;border-radius:10px;border:none;background:#222;color:#fff;cursor:pointer;transition:0.3s}
+.post-actions button:hover{background:var(--accent);color:#fff}
+.contact-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.contact-buttons a{padding:6px 8px;border-radius:8px;background:#1b1b1b;color:#fff;text-decoration:none;transition:0.3s}
+.contact-buttons a:hover{background:var(--accent);color:#fff}
+.comments{margin-top:10px}
+.comment-input{width:100%;padding:8px;border-radius:8px;border:1px solid #222;background:#0f0f0f;color:#fff}
+.highlight-price{color:var(--accent);font-weight:800}
+.hidden{display:none !important}
+.center-text{ text-align:center }
+.file-label{display:inline-block;padding:10px 14px;border-radius:10px;background:#fff;color:#000;cursor:pointer;text-align:center;transition:0.3s}
+.file-label:hover{background:var(--accent);color:#fff}
+.btn-primary{padding:12px;border-radius:10px;background:#fff;color:#000;border:none;font-weight:700;cursor:pointer;transition:0.3s}
+.btn-primary:hover{background:var(--accent);color:#fff}
+.btn-muted{padding:12px;border-radius:10px;background:#666;color:#fff;border:none;font-weight:700;cursor:pointer;transition:0.3s}
+.btn-muted:hover{background:#999; color:#fff}
+/* profile button */
+#profileContainer{position:fixed;top:14px;right:14px;z-index:2000}
+#profileBtn{width:48px;height:48px;border-radius:50%;border:none;background:#fff;color:#000;font-weight:700;cursor:pointer}
+#profileBtn:hover{transform:scale(1.03)}
+#profileInfo{display:none;position:absolute;top:56px;right:0;width:260px;padding:12px;background:#111;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.6);font-size:14px}
+#profileInfo h4{margin:0 0 8px 0}
+#profileInfo p{margin:6px 0;color:#ddd}
+</style>
+</head>
+<body>
+  <div id="profileContainer" class="hidden">
+    <button id="profileBtn">👤</button>
+    <div id="profileInfo">
+      <h4>User Information</h4>
+      <p><strong>Role:</strong> <span id="infoRole"></span></p>
+      <p><strong>Name:</strong> <span id="infoName"></span></p>
+      <p><strong>Email:</strong> <span id="infoEmail"></span></p>
+      <p><strong>Phone:</strong> <span id="infoPhone"></span></p>
+      <p><strong>Social:</strong> <span id="infoSocial"></span></p>
+    </div>
+  </div>
+
+  <div class="app">
+    <div class="container">
+      <div class="header">THINK, CREATE, INNOVATE</div>
+
+      <div id="signInPage" class="center-card">
+        <div style="font-weight:800;font-size:18px;margin-bottom:8px;text-align:center">WELCOME TO TCI</div>
+        <div class="inputs">
+          <input id="signInFirstName" class="input" placeholder="First name" type="text" />
+          <input id="signInLastName" class="input" placeholder="Last name" type="text" />
+          <div style="position:relative">
+            <input id="signInPass" class="input" placeholder="Create password" type="password" />
+            <button id="togglePassBtn" type="button" style="position:absolute;right:8px;top:8px;background:transparent;border:none;color:#fff;cursor:pointer">👁</button>
+          </div>
+          <div class="role-row">
+            <button id="roleStudent" type="button" class="role-btn" data-role="student">STUDENT</button>
+            <button id="roleInnovator" type="button" class="role-btn" data-role="innovator">INNOVATOR</button>
+          </div>
+          <button id="createAccountBtn" class="btn-primary" type="button">Create account</button>
+        </div>
+      </div>
+
+      <div id="feedPage" class="feed hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;position:sticky;top:60px;background:var(--bg);padding:10px 0;z-index:998">
+          <button id="createNewPostBtn" type="button" class="btn-primary" style="padding:10px 14px;">Create a New Post</button>
+          <div id="welcomeLabel" class="small"></div>
+        </div>
+        <div id="feed" class="card center-text" style="padding:24px;color:var(--muted)"></div>
+      </div>
+
+      <div id="postPage" class="center-card hidden">
+        <div style="font-weight:800;font-size:18px;margin-bottom:8px;text-align:center">Create a Post</div>
+        <div class="inputs">
+          <input id="postTitle" class="input" placeholder="Title" type="text" />
+          <textarea id="postDesc" class="input" placeholder="Description"></textarea>
+          <label class="file-label" id="fileLabel">Choose Images</label>
+          <input id="postImg" type="file" accept="image/*" multiple class="hidden" />
+          <div id="previewContainer" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px;position:relative"></div>
+          <div id="contactFields" style="display:none">
+            <input id="postEmail" class="input" placeholder="Email (required)" required />
+            <input id="postPhone" class="input" placeholder="Phone # (required)" required />
+            <input id="postFacebook" class="input" placeholder="Facebook link (optional)" />
+            <input id="postInstagram" class="input" placeholder="Instagram link (optional)" />
+            <input id="postMessenger" class="input" placeholder="Messenger link (optional)" />
+            <input id="postPrice" class="input hidden" placeholder="Price (₱) - innovators only" />
+          </div>
+          <div style="display:flex;gap:8px">
+            <button id="postBtn" type="button" class="btn-primary" style="flex:1">Post</button>
+            <button id="backFeedBtn" type="button" class="btn-muted" style="flex:1">Back</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const state = {currentUser:null, posts:[], profiles:{}};
+  let selectedRole = '';
+
+  const signInFirstName = document.getElementById('signInFirstName');
+  const signInLastName = document.getElementById('signInLastName');
+  const signInPass = document.getElementById('signInPass');
+  const togglePassBtn = document.getElementById('togglePassBtn');
+  const roleStudent = document.getElementById('roleStudent');
+  const roleInnovator = document.getElementById('roleInnovator');
+  const createAccountBtn = document.getElementById('createAccountBtn');
+  const signInPage = document.getElementById('signInPage');
+  const feedPage = document.getElementById('feedPage');
+  const postPage = document.getElementById('postPage');
+  const createNewPostBtn = document.getElementById('createNewPostBtn');
+  const postBtn = document.getElementById('postBtn');
+  const backFeedBtn = document.getElementById('backFeedBtn');
+  const feed = document.getElementById('feed');
+  const welcomeLabel = document.getElementById('welcomeLabel');
+  const fileLabel = document.getElementById('fileLabel');
+  const fileInput = document.getElementById('postImg');
+  const previewContainer = document.getElementById('previewContainer');
+  const contactFields = document.getElementById('contactFields');
+  const postPrice = document.getElementById('postPrice');
+
+  const profileContainer = document.getElementById('profileContainer');
+  const profileBtn = document.getElementById('profileBtn');
+  const profileInfo = document.getElementById('profileInfo');
+
+  const infoRole = document.getElementById('infoRole');
+  const infoName = document.getElementById('infoName');
+  const infoEmail = document.getElementById('infoEmail');
+  const infoPhone = document.getElementById('infoPhone');
+  const infoSocial = document.getElementById('infoSocial');
+
+  togglePassBtn.addEventListener('click',()=>{signInPass.type = signInPass.type==='password'?'text':'password';});
+  roleStudent.addEventListener('click',()=>{selectedRole='student'; roleStudent.classList.add('active'); roleInnovator.classList.remove('active');});
+  roleInnovator.addEventListener('click',()=>{selectedRole='innovator'; roleInnovator.classList.add('active'); roleStudent.classList.remove('active');});
+
+  createAccountBtn.addEventListener('click',()=>{
+    const first = signInFirstName.value.trim();
+    const last = signInLastName.value.trim();
+    const pass = signInPass.value.trim();
+    if(!first||!last||!pass||!selectedRole){alert('Fill all fields and select a role'); return;}
+    state.currentUser = {first, last, role:selectedRole, email:'', phone:'', social:''};
+    signInPage.classList.add('hidden');
+    feedPage.classList.remove('hidden');
+    welcomeLabel.textContent = `WELCOME ${selectedRole.toUpperCase()} ${first}`;
+
+    if(selectedRole==='innovator'){
+      postPrice.classList.remove('hidden');
+      postPrice.required = true;
+    } else {
+      postPrice.classList.add('hidden');
+      postPrice.required = false;
+    }
+
+    contactFields.style.display = 'block';
+    profileContainer.classList.remove('hidden');
+    updateAccountInfo();
+    updateFeed();
+  });
+
+  createNewPostBtn.addEventListener('click',()=>{postPage.classList.remove('hidden'); feedPage.classList.add('hidden');});
+  backFeedBtn.addEventListener('click',()=>{postPage.classList.add('hidden'); feedPage.classList.remove('hidden');});
+
+  fileLabel.addEventListener('click',()=>fileInput.click());
+  fileInput.addEventListener('change',(e)=>{
+    previewContainer.innerHTML='';
+    Array.from(e.target.files).forEach(f=>{
+      const img = document.createElement('img');
+      img.src = URL.createObjectURL(f);
+      img.style.maxWidth='600px';
+      img.style.maxHeight='600px';
+      img.style.borderRadius='8px';
+      previewContainer.appendChild(img);
+    });
+  });
+
+  postBtn.addEventListener('click',()=>{
+    const title = document.getElementById('postTitle').value.trim();
+    const desc = document.getElementById('postDesc').value.trim();
+    const imgs = Array.from(fileInput.files);
+    const email = document.getElementById('postEmail').value.trim();
+    const phone = document.getElementById('postPhone').value.trim();
+    const price = document.getElementById('postPrice').value.trim();
+
+    if(!title||!desc||imgs.length===0||!email||!phone){alert('Fill title, description, images, email, and phone'); return;}
+    if(state.currentUser.role==='innovator'&&!price){alert('Price is required for Innovators'); return;}
+
+    state.currentUser.email = email;
+    state.currentUser.phone = phone;
+    state.currentUser.social = '';
+    const fb = document.getElementById('postFacebook').value.trim();
+    const ig = document.getElementById('postInstagram').value.trim();
+    const msgr = document.getElementById('postMessenger').value.trim();
+    if(fb||ig||msgr) state.currentUser.social = [fb,ig,msgr].filter(Boolean).join(' | ');
+
+    const readerPromises = imgs.map(img=>{
+      return new Promise(resolve=>{
+        const reader = new FileReader();
+        reader.onload = ev=>resolve(ev.target.result);
+        reader.readAsDataURL(img);
+      });
+    });
+    Promise.all(readerPromises).then(imgSrcs=>{
+      const post = {
+        title,desc,imgSrcs, role:state.currentUser.role, contacts:{
+          email, phone, facebook:fb, instagram:ig, messenger:msgr, price:state.currentUser.role==='innovator'?price:''
+        }
+      };
+      state.posts.unshift(post);
+      document.getElementById('postTitle').value='';
+      document.getElementById('postDesc').value='';
+      fileInput.value='';
+      previewContainer.innerHTML='';
+      postPage.classList.add('hidden');
+      feedPage.classList.remove('hidden');
+      updateAccountInfo();
+      updateFeed();
+    });
+  });
+
+  profileBtn.addEventListener('click',()=>{
+    profileInfo.style.display = profileInfo.style.display==='block'?'none':'block';
+  });
+
+  function updateAccountInfo(){
+    if(!state.currentUser) return;
+    infoRole.textContent = state.currentUser.role.toUpperCase();
+    infoName.textContent = state.currentUser.first + (state.currentUser.last?(' '+state.currentUser.last):'');
+    infoEmail.textContent = state.currentUser.email || '-';
+    infoPhone.textContent = state.currentUser.phone || '-';
+    infoSocial.textContent = state.currentUser.social || '-';
+  }
+
+  function updateFeed(){
+    if(state.posts.length===0){
+      const first = state.currentUser?state.currentUser.first:'User';
+      const role = state.currentUser?state.currentUser.role.toUpperCase():'USER';
+      feed.innerHTML=`WELCOME ${role} ${first}`;
+      feed.style.color='var(--muted)';
+      feed.style.textAlign='center';
+      return;
+    }
+    feed.innerHTML='';
+    state.posts.forEach(p=>{
+      const postEl = document.createElement('div'); postEl.className='post card';
+      let imgsHTML=''; p.imgSrcs.forEach(src=>imgsHTML+=`<img src="${src}"/>`);
+      let contactsHTML='';
+      const c = p.contacts;
+      if(c.email) contactsHTML+=`<a href="mailto:${c.email}">✉ Email</a>`;
+      if(c.phone) contactsHTML+=`<a href="tel:${c.phone}">📞 Call</a>`;
+      if(c.facebook) contactsHTML+=`<a href="${c.facebook}" target="_blank">🔵 Facebook</a>`;
+      if(c.instagram) contactsHTML+=`<a href="${c.instagram}" target="_blank">🟣 Instagram</a>`;
+      if(c.messenger) contactsHTML+=`<a href="${c.messenger}" target="_blank">💬 Messenger</a>`;
+      postEl.innerHTML=`
+        <h3>${p.title}</h3>
+        <p>${p.desc}</p>
+        ${imgsHTML}
+        <div class="contact-buttons">${contactsHTML}</div>
+        ${p.role==='innovator'&&c.price?`<p class="highlight-price">Price: ₱${c.price}</p>`:''}
+        <div class="post-actions">
+          <button type="button" class="like-btn">❤️ Like</button>
+          <button type="button" class="comment-btn">💬 Comment</button>
+          <button type="button" class="share-btn">🔄 Share</button>
+        </div>
+        <div class="comments" style="display:none">
+          <div class="comment-list"></div>
+          <input class="comment-input" placeholder="Write a comment...">
+        </div>
+      `;
+      feed.appendChild(postEl);
+    });
+    attachPostEvents();
+  }
+
+  function attachPostEvents(){
+    document.querySelectorAll('.like-btn').forEach(btn=>{btn.onclick=()=>{btn.textContent = btn.dataset.liked?'❤️ Like':'❤️ Liked'; btn.dataset.liked = btn.dataset.liked?'':'1';};});
+    document.querySelectorAll('.comment-btn').forEach(btn=>{btn.onclick=()=>{const c = btn.closest('.post').querySelector('.comments'); c.style.display=c.style.display==='none'?'block':'none';};});
+    document.querySelectorAll('.share-btn').forEach(btn=>{btn.onclick=()=>{alert('Post shared!');};});
+    document.querySelectorAll('.comment-input').forEach(input=>{input.onkeydown=(e)=>{if(e.key==='Enter'&&input.value.trim()){const list=input.parentElement.querySelector('.comment-list'); const p=document.createElement('p'); p.textContent=input.value.trim(); list.appendChild(p); input.value='';}};});
+  }
+
+});
+</script>
+</body>
+</html>
